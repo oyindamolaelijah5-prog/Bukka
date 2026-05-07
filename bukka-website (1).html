@@ -1,0 +1,2556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUKKA — Premium Nigerian Cuisine in the UK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96B;
+    --gold-dark: #8B6914;
+    --gold-glow: rgba(201,168,76,0.3);
+    --black: #0A0A0A;
+    --black-rich: #111010;
+    --black-card: #161414;
+    --black-soft: #1E1A18;
+    --white: #F5EFE6;
+    --white-soft: #EDE4D6;
+    --text-muted: #A89272;
+    --warm-brown: #2A1F15;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── GRAIN OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.5s ease;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(20px);
+    padding: 14px 60px;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo span {
+    display: inline-block;
+    width: 2px;
+    height: 20px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--white-soft);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    padding: 10px 24px;
+    font-size: 10px !important;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s !important;
+    white-space: nowrap;
+  }
+  .nav-cta:hover {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+  }
+  .nav-cta::after { display: none !important; }
+
+  /* ─── PAGE SECTIONS ─── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ════════════════════════════════════
+     HERO SECTION
+  ════════════════════════════════════ */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(ellipse at 60% 40%, #1C1208 0%, var(--black) 65%);
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 80% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    padding: 140px 60px 60px;
+    max-width: 52%;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Raleway', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    opacity: 0;
+    animation: fadeUp 1s 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(64px, 7vw, 100px);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp 1s 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 420px;
+    margin-bottom: 50px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    opacity: 0;
+    animation: fadeUp 1s 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gold);
+    color: var(--black);
+    padding: 18px 36px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-100%);
+    transition: transform 0.4s;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white-soft);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 500;
+  }
+  .btn-ghost:hover { color: var(--gold); }
+  .btn-ghost svg { transition: transform 0.3s; }
+  .btn-ghost:hover svg { transform: translateX(4px); }
+
+  /* Hero food images — cinematic floating layout */
+  .hero-visual {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 55%;
+    overflow: hidden;
+  }
+
+  .hero-food-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 3px;
+    opacity: 0;
+    animation: fadeIn 1.5s 0.5s forwards;
+  }
+
+  .hero-img {
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.1), rgba(10,10,10,0.4));
+  }
+  .hero-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 8s ease;
+    transform: scale(1.05);
+  }
+  .hero-img:hover img { transform: scale(1.12); }
+
+  .hero-img:nth-child(1) { grid-row: 1 / 3; }
+  .hero-img:nth-child(3) { grid-column: 2; grid-row: 2 / 4; }
+
+  .hero-overlay-left {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 40%;
+    background: linear-gradient(to right, var(--black), transparent);
+    z-index: 5;
+  }
+  .hero-overlay-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 20%;
+    background: linear-gradient(to bottom, var(--black), transparent);
+    z-index: 5;
+  }
+  .hero-overlay-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 20%;
+    background: linear-gradient(to top, var(--black), transparent);
+    z-index: 5;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 60px;
+    right: 40px;
+    z-index: 20;
+    border: 1px solid rgba(201,168,76,0.4);
+    background: rgba(10,10,10,0.8);
+    backdrop-filter: blur(10px);
+    padding: 16px 24px;
+    text-align: center;
+    animation: fadeIn 1.5s 1.2s forwards;
+    opacity: 0;
+  }
+  .hero-badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-badge-text {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0;
+    animation: fadeIn 1.5s 1.5s forwards;
+  }
+  .hero-scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--gold-light);
+    animation: scrollLine 2s 2s infinite;
+  }
+
+  @keyframes scrollLine {
+    to { left: 200%; }
+  }
+
+  /* ─── MARQUEE STRIP ─── */
+  .marquee-strip {
+    background: var(--gold);
+    padding: 14px 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 30s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 30px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--black);
+    font-weight: 600;
+  }
+  .marquee-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--black);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTION STYLES ─── */
+  section {
+    padding: 100px 60px;
+    position: relative;
+  }
+
+  .section-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 4vw, 58px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin: 30px 0;
+  }
+
+  /* ─── CULTURE SECTION ─── */
+  .culture {
+    background: var(--black-rich);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .culture-images {
+    position: relative;
+    height: 550px;
+  }
+  .culture-img-main {
+    position: absolute;
+    top: 0; left: 0;
+    width: 70%;
+    height: 70%;
+    overflow: hidden;
+  }
+  .culture-img-main img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.85);
+  }
+  .culture-img-secondary {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 60%;
+    height: 55%;
+    overflow: hidden;
+    border: 3px solid var(--black-rich);
+  }
+  .culture-img-secondary img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.85);
+  }
+  .culture-img-accent {
+    position: absolute;
+    top: 50%;
+    left: 58%;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--gold);
+    padding: 16px 24px;
+    background: rgba(10,10,10,0.9);
+    text-align: center;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+  }
+  .culture-img-accent p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .culture-img-accent span {
+    font-size: 8px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .culture-text p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .culture-text .highlight {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.5;
+    margin: 30px 0;
+    padding-left: 20px;
+    border-left: 2px solid var(--gold);
+  }
+
+  /* ─── FEATURED DISHES ─── */
+  .featured {
+    background: var(--black);
+  }
+
+  .featured-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+
+  .dishes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .dishes-grid .featured-large {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .dish-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    cursor: pointer;
+  }
+  .dish-card.tall { aspect-ratio: 3/4; }
+
+  .dish-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    filter: brightness(0.7);
+  }
+  .dish-card:hover img {
+    transform: scale(1.08);
+    filter: brightness(0.55);
+  }
+
+  .dish-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 30px 24px 24px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+    transform: translateY(20px);
+    transition: transform 0.4s;
+  }
+  .dish-card:hover .dish-info { transform: translateY(0); }
+
+  .dish-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .dish-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    line-height: 1.5;
+    opacity: 0;
+    transition: opacity 0.4s 0.1s;
+  }
+  .dish-card:hover .dish-desc { opacity: 1; }
+
+  .dish-order {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.4s 0.15s;
+  }
+  .dish-card:hover .dish-order { opacity: 1; }
+
+  .dish-price {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(10,10,10,0.85);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 6px 14px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--gold);
+    backdrop-filter: blur(8px);
+  }
+
+  /* ─── WHY BUKKA ─── */
+  .why {
+    background: var(--black-soft);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+  }
+
+  .why-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .feature-item {
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding-top: 24px;
+  }
+  .feature-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .feature-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .feature-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ─── REVIEWS ─── */
+  .reviews {
+    background: var(--black);
+    overflow: hidden;
+  }
+
+  .reviews-track-wrap {
+    overflow: hidden;
+    margin: 60px -60px 0;
+    padding: 0 60px;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+  .reviews-track {
+    display: flex;
+    gap: 24px;
+    animation: marquee 40s linear infinite;
+  }
+  .reviews-track:hover { animation-play-state: paused; }
+
+  .review-card {
+    min-width: 340px;
+    background: var(--black-card);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 30px;
+    flex-shrink: 0;
+  }
+  .review-stars {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+  }
+  .review-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--white-soft);
+    margin-bottom: 20px;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+  }
+  .review-author {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ─── MENU PAGE ─── */
+  .menu-hero {
+    min-height: 35vh;
+    background: radial-gradient(ellipse at center, #1C1208 0%, var(--black) 70%);
+    display: flex;
+    align-items: flex-end;
+    padding: 0 60px 60px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .menu-tabs {
+    display: flex;
+    gap: 0;
+    border: 1px solid rgba(201,168,76,0.2);
+    width: fit-content;
+    margin: 0 60px 50px;
+    overflow-x: auto;
+  }
+  .menu-tab {
+    padding: 14px 28px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-right: 1px solid rgba(201,168,76,0.15);
+    transition: all 0.3s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-bottom: none;
+    border-left: none;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 500;
+  }
+  .menu-tab:last-child { border-right: none; }
+  .menu-tab.active, .menu-tab:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  .menu-category { display: none; }
+  .menu-category.active { display: block; }
+
+  .menu-section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-style: italic;
+    color: var(--gold);
+    padding: 0 60px 40px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    margin-bottom: 40px;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+    padding: 0 60px;
+    margin-bottom: 80px;
+  }
+
+  .menu-item {
+    background: var(--black-card);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .menu-item-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+  .menu-item-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+    filter: brightness(0.8);
+  }
+  .menu-item:hover .menu-item-img img {
+    transform: scale(1.06);
+    filter: brightness(0.6);
+  }
+  .menu-item-body {
+    padding: 20px 22px 22px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .menu-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .menu-item-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .menu-item-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .menu-item-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--gold);
+  }
+  .menu-item-cta {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 8px 16px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.3s;
+  }
+  .menu-item-cta:hover { background: var(--gold-light); }
+
+  /* ─── ABOUT PAGE ─── */
+  .about-hero {
+    min-height: 60vh;
+    background: radial-gradient(ellipse at 70% 50%, #1C1208 0%, var(--black) 65%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    padding-top: 120px;
+  }
+  .about-hero-img {
+    height: 100%;
+    min-height: 60vh;
+    overflow: hidden;
+    position: relative;
+  }
+  .about-hero-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+  }
+  .about-hero-img::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--black), transparent 30%);
+    z-index: 1;
+  }
+
+  .about-story {
+    background: var(--black-rich);
+    padding: 100px 60px;
+  }
+  .about-story-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .about-story p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+  .about-pull-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.5;
+    padding: 30px 0 30px 30px;
+    border-left: 2px solid var(--gold);
+    margin: 40px 0;
+  }
+
+  .about-pillars {
+    background: var(--black);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+  }
+  .pillar {
+    background: var(--black-card);
+    padding: 50px 40px;
+    border-top: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .pillar:hover { border-color: var(--gold); }
+  .pillar-icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    color: var(--gold);
+    opacity: 0.3;
+    margin-bottom: 20px;
+  }
+  .pillar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+  .pillar-text { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  .about-ceo {
+    background: var(--black-soft);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: center;
+    padding: 100px 60px;
+  }
+  .ceo-img {
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    position: relative;
+  }
+  .ceo-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(201,168,76,0.3);
+    transform: translate(10px, 10px);
+  }
+  .ceo-img img { width: 100%; height: 100%; object-fit: cover; }
+  .ceo-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .ceo-title {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 30px;
+  }
+  .ceo-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--white-soft);
+    line-height: 1.6;
+  }
+
+  /* ─── BAKERY PAGE ─── */
+  .bakery-hero {
+    min-height: 45vh;
+    background: radial-gradient(ellipse at 50% 60%, #1C1208 0%, var(--black) 65%);
+    display: flex;
+    align-items: flex-end;
+    padding: 120px 60px 60px;
+    text-align: center;
+  }
+  .bakery-hero-inner { width: 100%; }
+
+  .bakery-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 300px 250px;
+    gap: 2px;
+    margin-bottom: 2px;
+  }
+  .bakery-gallery-item {
+    overflow: hidden;
+    position: relative;
+  }
+  .bakery-gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+    filter: brightness(0.75);
+  }
+  .bakery-gallery-item:hover img {
+    transform: scale(1.06);
+    filter: brightness(0.55);
+  }
+  .bakery-gallery-item:first-child { grid-column: 1 / 3; }
+  .bakery-gallery-item:nth-child(5) { grid-column: 3 / 5; }
+
+  .bakery-gallery-caption {
+    position: absolute;
+    bottom: 16px; left: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--white);
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .bakery-gallery-item:hover .bakery-gallery-caption { opacity: 1; }
+
+  /* ─── CONTACT PAGE ─── */
+  .contact-hero {
+    min-height: 35vh;
+    background: radial-gradient(ellipse at center, #1C1208 0%, var(--black) 65%);
+    display: flex;
+    align-items: flex-end;
+    padding: 120px 60px 60px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .contact-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 60vh;
+  }
+  .contact-info {
+    background: var(--black-card);
+    padding: 70px 60px;
+    border-right: 1px solid rgba(201,168,76,0.1);
+  }
+  .contact-map {
+    background: var(--black-soft);
+    padding: 70px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .contact-block { margin-bottom: 44px; }
+  .contact-block-label {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .contact-block-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--white);
+    line-height: 1.6;
+  }
+  .contact-block-value a {
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .contact-block-value a:hover { color: var(--gold); }
+
+  .hours-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .hours-block {
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding-top: 16px;
+  }
+  .hours-title {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .hours-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .map-embed {
+    width: 100%;
+    flex: 1;
+    background: var(--black-card);
+    border: 1px solid rgba(201,168,76,0.1);
+    overflow: hidden;
+    min-height: 280px;
+    position: relative;
+  }
+  .map-embed iframe {
+    width: 100%; height: 100%;
+    border: none;
+    filter: invert(90%) hue-rotate(180deg) brightness(0.9) saturate(0.7);
+  }
+  .map-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,10,0.15);
+    pointer-events: none;
+  }
+
+  /* ─── WHATSAPP STRIP ─── */
+  .wa-strip {
+    background: var(--gold);
+    padding: 50px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .wa-strip-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: var(--black);
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .wa-strip-text p {
+    font-size: 14px;
+    color: rgba(10,10,10,0.6);
+  }
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--black);
+    color: var(--gold);
+    padding: 18px 36px;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.3s;
+    font-family: 'Raleway', sans-serif;
+  }
+  .wa-btn:hover {
+    background: #0d1f12;
+    transform: translateY(-2px);
+  }
+  .wa-icon {
+    width: 20px; height: 20px;
+    fill: #25D366;
+    flex-shrink: 0;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black-rich);
+    padding: 70px 60px 40px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand-name {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    margin-bottom: 16px;
+  }
+  .footer-brand-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  .footer-col-title {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+    cursor: pointer;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-contact-item {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .footer-contact-item a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-contact-item a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-copyright {
+    font-size: 11px;
+    color: rgba(168,146,114,0.5);
+    letter-spacing: 0.05em;
+  }
+  .footer-legal {
+    display: flex;
+    gap: 24px;
+  }
+  .footer-legal a {
+    font-size: 11px;
+    color: rgba(168,146,114,0.5);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+  }
+  .footer-legal a:hover { color: var(--gold); }
+
+  /* ─── FLOATING WA BUTTON ─── */
+  .float-wa {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    z-index: 500;
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 30px rgba(37,211,102,0.4);
+    text-decoration: none;
+    transition: all 0.3s;
+    animation: pulse 3s infinite;
+  }
+  .float-wa:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 40px rgba(37,211,102,0.6);
+    animation: none;
+  }
+  .float-wa svg { width: 28px; height: 28px; fill: white; }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 30px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 50px rgba(37,211,102,0.7), 0 0 0 8px rgba(37,211,102,0.1); }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── MOBILE NAV ─── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+    transition: all 0.3s;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+
+    section { padding: 70px 24px; }
+    .hero-content { padding: 120px 24px 60px; max-width: 100%; }
+    .hero-visual { display: none; }
+    .hero-title { font-size: 52px; }
+
+    .culture { grid-template-columns: 1fr; gap: 50px; }
+    .culture-images { height: 350px; }
+    .dishes-grid { grid-template-columns: 1fr 1fr; }
+    .dishes-grid .featured-large { grid-row: auto; }
+    .why { grid-template-columns: 1fr; gap: 50px; }
+    .why-features { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .contact-body { grid-template-columns: 1fr; }
+    .about-pillars { grid-template-columns: 1fr; }
+    .about-ceo { grid-template-columns: 1fr; }
+    .wa-strip { flex-direction: column; text-align: center; }
+    .bakery-gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .bakery-gallery-item:first-child, .bakery-gallery-item:nth-child(5) { grid-column: auto; }
+    .menu-grid { padding: 0 24px; grid-template-columns: 1fr 1fr; }
+    .menu-tabs { margin: 0 24px 30px; }
+    .menu-section-title { padding: 0 24px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── FLOATING WHATSAPP ─── -->
+<a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20place%20an%20order%20please." target="_blank" class="float-wa" aria-label="Order on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ─── NAVIGATION ─── -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo" onclick="showPage('home')">
+    BUKKA <span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('about')">About Us</a></li>
+    <li><a href="#" onclick="showPage('menu')">All Menu</a></li>
+    <li><a href="#" onclick="showPage('bakery')">Bakery</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contact Us</a></li>
+    <li><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20place%20an%20order." target="_blank" class="nav-cta">Order Now</a></li>
+  </ul>
+  <div class="nav-hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Nav Panel -->
+<div id="mobileNav" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,10,10,0.98);z-index:999;padding:80px 40px;flex-direction:column;gap:30px;">
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:24px;">
+    <li><a href="#" onclick="showPage('home');toggleMobileNav()" style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--white);text-decoration:none;">Home</a></li>
+    <li><a href="#" onclick="showPage('about');toggleMobileNav()" style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--white);text-decoration:none;">About Us</a></li>
+    <li><a href="#" onclick="showPage('menu');toggleMobileNav()" style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--white);text-decoration:none;">All Menu</a></li>
+    <li><a href="#" onclick="showPage('bakery');toggleMobileNav()" style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--white);text-decoration:none;">Bakery</a></li>
+    <li><a href="#" onclick="showPage('contact');toggleMobileNav()" style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--white);text-decoration:none;">Contact Us</a></li>
+  </ul>
+  <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order." target="_blank" style="display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:var(--black);padding:16px 28px;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;font-weight:600;text-decoration:none;width:fit-content;">
+    Order on WhatsApp
+  </a>
+  <button onclick="toggleMobileNav()" style="position:absolute;top:24px;right:24px;background:none;border:none;color:var(--white);font-size:28px;cursor:pointer;">✕</button>
+</div>
+
+<!-- ════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Milton Keynes, United Kingdom</div>
+      <h1 class="hero-title">
+        Taste of<br><em>Home,</em><br>Delivered.
+      </h1>
+      <p class="hero-subtitle">
+        Fresh, handcrafted Nigerian cuisine made with love, spiced to perfection, and ready to transport you straight back to Lagos — without leaving your door.
+      </p>
+      <div class="hero-actions">
+        <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20place%20an%20order%20please." target="_blank" class="btn-primary">
+          <span>Order on WhatsApp</span>
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#" onclick="showPage('menu')" class="btn-ghost">
+          See Our Menu
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-overlay-left"></div>
+      <div class="hero-overlay-top"></div>
+      <div class="hero-overlay-bottom"></div>
+      <div class="hero-food-grid">
+        <div class="hero-img">
+          <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Jollof-rice-1-450x450.jpg" alt="Jollof Rice">
+        </div>
+        <div class="hero-img">
+          <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Suya-meat-450x450.jpg" alt="Suya">
+        </div>
+        <div class="hero-img">
+          <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Egusi.png" alt="Egusi">
+        </div>
+        <div class="hero-img">
+          <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Asun-450x450.jpg" alt="Asun">
+        </div>
+        <div class="hero-img">
+          <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Puff-Puff-450x450.jpg" alt="Puff Puff">
+        </div>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-num">30</div>
+        <div class="hero-badge-text">Min Delivery</div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      Scroll to explore
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <!-- repeated for infinite scroll -->
+      <div class="marquee-item">Jollof Rice <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Suya <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Egusi Soup <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Pounded Yam <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Asun <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Puff Puff <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Ewa Agoyin <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Small Chops <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Amala <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Grilled Fish <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Jollof Rice <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Suya <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Egusi Soup <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Pounded Yam <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Asun <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Puff Puff <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Ewa Agoyin <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Small Chops <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Amala <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Grilled Fish <span class="marquee-dot"></span></div>
+    </div>
+  </div>
+
+  <!-- CULTURE -->
+  <section class="culture reveal">
+    <div class="culture-images">
+      <div class="culture-img-main">
+        <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Ayamase.png" alt="Ayamase stew">
+      </div>
+      <div class="culture-img-secondary">
+        <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Pepper-soup.png" alt="Pepper soup">
+      </div>
+      <div class="culture-img-accent">
+        <p>100%</p>
+        <span>Authentic Nigerian</span>
+      </div>
+    </div>
+    <div class="culture-text">
+      <div class="section-eyebrow">Our Story</div>
+      <h2 class="section-title">Where Every Dish<br>Tells a <em>Story</em></h2>
+      <div class="divider"></div>
+      <p>We understand that not everyone living in the UK has easy access to Nigerian produce — or the time to cook the way mama used to. BUKKA is here to close that gap. To give you that unmistakable taste of home, prepared with care and delivered straight to your door.</p>
+      <blockquote class="highlight">"We cook with the soul of the motherland, and the precision of someone who truly loves this food."</blockquote>
+      <p>Every dish at BUKKA is flavorful and spiced exactly to your preference — from mild to fire-hot. Our menu reflects the depth, diversity, and joy of Nigerian culture. This is not just food. This is memory, community, and celebration in every bite.</p>
+      <a href="#" onclick="showPage('about')" class="btn-ghost" style="margin-top:20px;display:inline-flex;">
+        Our Full Story
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- FEATURED DISHES -->
+  <section class="featured reveal" style="padding-bottom:0">
+    <div class="featured-header">
+      <div>
+        <div class="section-eyebrow">Our Menu</div>
+        <h2 class="section-title">Dishes That Make<br>You <em>Come Back</em></h2>
+      </div>
+      <a href="#" onclick="showPage('menu')" class="btn-ghost">View Full Menu <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="dishes-grid">
+      <div class="dish-card tall featured-large">
+        <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Jollof-Rice-450x450.jpg" alt="Jollof Rice">
+        <div class="dish-price">£17</div>
+        <div class="dish-info">
+          <div class="dish-name">Party Jollof Rice</div>
+          <div class="dish-desc">Slow-cooked on firewood, smoky and deeply flavoured with assorted meat.</div>
+          <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Jollof%20Rice%20please." target="_blank" class="dish-order">Order Now →</a>
+        </div>
+      </div>
+      <div class="dish-card">
+        <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Suya-meat-450x450.jpg" alt="Suya">
+        <div class="dish-price">£15</div>
+        <div class="dish-info">
+          <div class="dish-name">Beef Suya</div>
+          <div class="dish-desc">Grilled beef skewers with traditional yaji spice blend.</div>
+          <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Suya%20please." target="_blank" class="dish-order">Order Now →</a>
+        </div>
+      </div>
+      <div class="dish-card">
+        <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Asun-450x450.jpg" alt="Asun">
+        <div class="dish-price">£18</div>
+        <div class="dish-info">
+          <div class="dish-name">Asun</div>
+          <div class="dish-desc">Smoky goat meat in a blazing pepper marinade.</div>
+          <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Asun%20please." target="_blank" class="dish-order">Order Now →</a>
+        </div>
+      </div>
+      <div class="dish-card">
+        <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Pounded-Yam-450x450.jpg" alt="Pounded Yam">
+        <div class="dish-price">£18</div>
+        <div class="dish-info">
+          <div class="dish-name">Pounded Yam</div>
+          <div class="dish-desc">Silky, smooth and served with your choice of soup.</div>
+          <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Pounded%20Yam%20please." target="_blank" class="dish-order">Order Now →</a>
+        </div>
+      </div>
+      <div class="dish-card">
+        <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Tilapia-FIsh-450x450.jpg" alt="Grilled Fish">
+        <div class="dish-price">£30</div>
+        <div class="dish-info">
+          <div class="dish-name">Grilled Fish</div>
+          <div class="dish-desc">Tilapia or Croaker with fried yam, dodo & chilli sauce.</div>
+          <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Grilled%20Fish%20please." target="_blank" class="dish-order">Order Now →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY BUKKA -->
+  <section class="why reveal">
+    <div>
+      <div class="section-eyebrow">Why BUKKA</div>
+      <h2 class="section-title">Premium Quality,<br><em>Every Time</em></h2>
+      <div class="divider"></div>
+      <p style="font-size:15px;line-height:1.8;color:var(--text-muted);max-width:400px;">
+        We don't cut corners. From the freshness of our produce to the precision of our seasoning — every plate we send out represents the best of Nigerian cuisine.
+      </p>
+    </div>
+    <div class="why-features">
+      <div class="feature-item">
+        <div class="feature-num">01</div>
+        <div class="feature-title">Quality Ingredients</div>
+        <div class="feature-desc">We source the freshest produce and most authentic Nigerian spices — no shortcuts, ever.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">02</div>
+        <div class="feature-title">Original Recipes</div>
+        <div class="feature-desc">Every recipe is a genuine Nigerian classic, seasoned to your taste — mild, medium or fire.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">03</div>
+        <div class="feature-title">30-Min Delivery</div>
+        <div class="feature-desc">Hot, fresh food delivered to your door within 5 miles of our Milton Keynes kitchen.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">04</div>
+        <div class="feature-title">Events & Catering</div>
+        <div class="feature-desc">From intimate gatherings to 1,000-guest events — we cater to every occasion beautifully.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews reveal" style="padding-bottom:0">
+    <div style="text-align:center;margin-bottom:20px;">
+      <div class="section-eyebrow" style="justify-content:center;">What People Say</div>
+      <h2 class="section-title" style="text-align:center;">Words From<br>Our <em>Satisfied Guests</em></h2>
+    </div>
+    <div class="reviews-track-wrap">
+      <div class="reviews-track">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"I ordered the pounded yam with egusi soup and OH MY GOODNESS it was amazing!!! I had never tried fufu before — 10/10! Full of flavour, spice and everything nice!"</div>
+          <div class="review-author">Irram</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Hands down one of the tastiest meals I've had in a long time. Authentic Party Jollof, the suya was 10/10 with proper suya pepper. A proper hidden gem in MK."</div>
+          <div class="review-author">Felix</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Loved the suya, the meat pies, the sausage rolls. Always consistently high quality. She threw in some yummy puff puff for free! Will definitely be back."</div>
+          <div class="review-author">Ify</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"The food was spicy but so tasty. Everything was well prepared and packed beautifully. This is my go-to for Nigerian food in MK now — absolutely no competition."</div>
+          <div class="review-author">AllGood</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"The egusi soup was so good — out of this world. Honourable mention to the meat pie. Aunty can cook. Wow stunning meal every single time."</div>
+          <div class="review-author">Felix K.</div>
+        </div>
+        <!-- duplicates for seamless loop -->
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"I ordered the pounded yam with egusi soup and OH MY GOODNESS it was amazing!!! I had never tried fufu before — 10/10! Full of flavour, spice and everything nice!"</div>
+          <div class="review-author">Irram</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Hands down one of the tastiest meals I've had in a long time. Authentic Party Jollof, the suya was 10/10 with proper suya pepper. A proper hidden gem in MK."</div>
+          <div class="review-author">Felix</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Loved the suya, the meat pies, the sausage rolls. Always consistently high quality. She threw in some yummy puff puff for free! Will definitely be back."</div>
+          <div class="review-author">Ify</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"The food was spicy but so tasty. Everything was well prepared and packed beautifully. This is my go-to for Nigerian food in MK now — absolutely no competition."</div>
+          <div class="review-author">AllGood</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"The egusi soup was so good — out of this world. Honourable mention to the meat pie. Aunty can cook. Wow stunning meal every single time."</div>
+          <div class="review-author">Felix K.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHATSAPP STRIP -->
+  <div class="wa-strip reveal">
+    <div class="wa-strip-text">
+      <h2>Hungry Right Now?<br>We've Got You.</h2>
+      <p>Order directly on WhatsApp — quick, easy, personal. We're just a message away.</p>
+    </div>
+    <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I%20saw%20your%20website%20and%20I'd%20like%20to%20place%20an%20order%20please." target="_blank" class="wa-btn">
+      <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat With Us on WhatsApp
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">BUKKA</div>
+        <div class="footer-brand-tagline">"Where every dish is a love letter<br>to the motherland."</div>
+        <div style="font-size:13px;color:var(--text-muted);line-height:1.7;">Premium Nigerian cuisine,<br>crafted fresh in Milton Keynes, UK.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('menu')">All Menu</a></li>
+          <li><a onclick="showPage('bakery')">Bakery</a></li>
+          <li><a onclick="showPage('contact')">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Hours</div>
+        <div style="font-size:13px;color:var(--text-muted);line-height:1.9;">
+          <strong style="color:var(--white-soft);font-size:11px;letter-spacing:0.1em;">Kitchen</strong><br>
+          Mon – Sat: 18:30 – 22:00<br>
+          Sunday: 10:00 – 19:00<br><br>
+          <strong style="color:var(--white-soft);font-size:11px;letter-spacing:0.1em;">Suya Truck</strong><br>
+          Tue – Sat: 12:00 – 18:00
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">Lakeshore Kitchen<br>Building 3 Caldecotte Business Park<br>Milton Keynes, MK7 8LF</div>
+        <div class="footer-contact-item"><a href="tel:+447501087091">+44 7501 087 091</a></div>
+        <div class="footer-contact-item"><a href="tel:+447366343643">+44 7366 343 643</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copyright">© 2024 BUKKA — All Rights Reserved</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════
+     ABOUT PAGE
+════════════════════════════════════ -->
+<div id="page-about" class="page">
+  <section class="about-hero">
+    <div style="padding-left:60px;padding-right:40px;">
+      <div class="section-eyebrow">Our Heritage</div>
+      <h1 class="section-title" style="font-size:clamp(48px,5vw,72px);">
+        Born in Nigeria.<br><em>Crafted</em> for the UK.
+      </h1>
+      <div class="divider"></div>
+      <p style="font-size:15px;line-height:1.8;color:var(--text-muted);max-width:480px;">
+        We understand that living away from home doesn't mean you have to miss the flavours that raised you. BUKKA brings the soul of Nigerian cooking — the smoky pots, the communal tables, the aromatic stews — right to your doorstep.
+      </p>
+    </div>
+    <div class="about-hero-img">
+      <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/img-1.jpg" alt="Kitchen">
+    </div>
+  </section>
+
+  <section class="about-story">
+    <div class="about-story-inner">
+      <div class="section-eyebrow">Who We Are</div>
+      <h2 class="section-title">More Than a Food Business.<br><em>It's Personal.</em></h2>
+      <div class="divider"></div>
+      <p>BUKKA was born from a simple but powerful truth: not everyone in the UK has easy access to Nigerian produce, or the time to cook it the way it should be cooked. We built this kitchen to solve that — to make authentic Nigerian food as easy to enjoy as picking up the phone.</p>
+      <p>We offer thoughtfully curated food packages designed for everyone: the singleton missing home, the family craving a Sunday pot of egusi, the host looking to impress with genuine Nigerian flavour at their event. Wherever you fall, BUKKA has a seat at the table for you.</p>
+      <blockquote class="about-pull-quote">"All our dishes are flavourful and spiced according to our customers' preferences — from mild to super spicy. BUKKA embraces Nigerian lifestyle. Our menu is designed to reflect ethnic, cultural and social themes."<br><br><cite style="font-size:14px;font-style:normal;letter-spacing:0.15em;color:var(--gold);">— Dorothy Ilori-Adelakun, Founder</cite></blockquote>
+      <p>We stay true to African cuisine. No fusion shortcuts. No watered-down spice profiles. Just honest, deeply satisfying Nigerian food — prepared with premium ingredients, made with love, and delivered hot to your door.</p>
+      <p>We are also your go-to kitchen for catering and events. Whether you're hosting 50 friends at a private dinner or planning a company lunch for 1,000 guests, we bring the same handcrafted quality to every plate on every table.</p>
+    </div>
+  </section>
+
+  <section class="about-pillars" style="padding:0;">
+    <div class="pillar">
+      <div class="pillar-icon">◆</div>
+      <div class="pillar-title">Nigerian Heritage</div>
+      <div class="pillar-text">Our recipes are passed down with care — rooted in the rich traditions of Yoruba, Igbo, and Hausa cuisines, spanning the full breadth of Nigeria's culinary soul.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">◆</div>
+      <div class="pillar-title">Freshness Always</div>
+      <div class="pillar-text">We only cook with the freshest ingredients. No frozen shortcuts. Our bromate-free bread and hand-seasoned meats reflect our commitment to quality you can taste.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">◆</div>
+      <div class="pillar-title">Community First</div>
+      <div class="pillar-text">We feed families, fuel celebrations, and nourish communities. Our food truck in MK, our catering arm, and our kitchen all share one mission: bring people together around great food.</div>
+    </div>
+  </section>
+
+  <section class="about-ceo">
+    <div class="ceo-img">
+      <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Diah.jpg" alt="Dorothy">
+    </div>
+    <div>
+      <div class="section-eyebrow">Meet the Founder</div>
+      <div class="ceo-name">Dorothy Ilori-Adelakun</div>
+      <div class="ceo-title">CEO & Head Chef, BUKKA</div>
+      <div class="divider"></div>
+      <div class="ceo-quote">"I cook with the flavours that raised me. Every dish I make is a conversation with home — a reminder that no matter where you are, a good meal can close the distance."</div>
+      <a href="https://wa.me/447501087091?text=Hello%20Dorothy!%20I%20saw%20BUKKA%20online%20and%20would%20love%20to%20order." target="_blank" class="btn-primary" style="margin-top:30px;display:inline-flex;">
+        <span>Order From Dorothy</span>
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <div class="wa-strip">
+    <div class="wa-strip-text">
+      <h2>Need Catering For<br>Your Next Event?</h2>
+      <p>50 guests or 1,000 — we show up with the same quality every time.</p>
+    </div>
+    <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'm%20interested%20in%20catering%20for%20an%20event.%20Can%20we%20talk?" target="_blank" class="wa-btn">
+      <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat About Catering
+    </a>
+  </div>
+  <!-- Footer repeated -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">BUKKA</div>
+        <div class="footer-brand-tagline">"Where every dish is a love letter<br>to the motherland."</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('menu')">All Menu</a></li>
+          <li><a onclick="showPage('bakery')">Bakery</a></li>
+          <li><a onclick="showPage('contact')">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Hours</div>
+        <div style="font-size:13px;color:var(--text-muted);line-height:1.9;">Mon – Sat: 18:30 – 22:00<br>Sunday: 10:00 – 19:00<br>Truck Tue–Sat: 12:00–18:00</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">Lakeshore Kitchen, MK7 8LF</div>
+        <div class="footer-contact-item"><a href="tel:+447501087091">+44 7501 087 091</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copyright">© 2024 BUKKA — All Rights Reserved</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════
+     MENU PAGE
+════════════════════════════════════ -->
+<div id="page-menu" class="page">
+  <section class="menu-hero" style="padding-top:120px;">
+    <div>
+      <div class="section-eyebrow">Our Offerings</div>
+      <h1 class="section-title" style="font-size:clamp(48px,5vw,70px);">
+        The Full <em>Menu</em>
+      </h1>
+      <p style="font-size:15px;color:var(--text-muted);margin-top:16px;max-width:500px;">Every dish freshly prepared and served hot. Order exactly what you want — your way, your spice level.</p>
+    </div>
+  </section>
+
+  <div style="padding-top:50px;">
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="switchTab('grills')">Grills</button>
+      <button class="menu-tab" onclick="switchTab('rice')">Rice Dishes</button>
+      <button class="menu-tab" onclick="switchTab('swallow')">Swallow</button>
+      <button class="menu-tab" onclick="switchTab('yam')">Yam Dishes</button>
+      <button class="menu-tab" onclick="switchTab('naija')">Naija Delicacies</button>
+      <button class="menu-tab" onclick="switchTab('snacks')">Snacks</button>
+    </div>
+
+    <!-- GRILLS -->
+    <div class="menu-category active" id="tab-grills">
+      <div class="menu-section-title">Grills Corner</div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Suya-meat-450x450.jpg" alt="Suya Meat"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Beef Suya</div>
+            <div class="menu-item-desc">Grilled beef seasoned with traditional yaji spice blend. The original Nigerian street grill.</div>
+            <div class="menu-item-footer">
+              <div class="menu-item-price">£15</div>
+              <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Beef%20Suya%20please." target="_blank" class="menu-item-cta">Order Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Asun-450x450.jpg" alt="Asun"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Asun (Spicy Goat Meat)</div>
+            <div class="menu-item-desc">Slow-grilled goat meat tossed in a blazing pepper marinade. Smoky, spicy, unforgettable.</div>
+            <div class="menu-item-footer">
+              <div class="menu-item-price">£18</div>
+              <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Asun%20please." target="_blank" class="menu-item-cta">Order Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Tilapia-FIsh-450x450.jpg" alt="Grilled Fish"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Grilled Fish</div>
+            <div class="menu-item-desc">Tilapia or Croaker, perfectly grilled and served with fried yam or dodo and chilli sauce.</div>
+            <div class="menu-item-footer">
+              <div class="menu-item-price">£30</div>
+              <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Grilled%20Fish%20please." target="_blank" class="menu-item-cta">Order Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Chickenn-Suya-450x450.jpg" alt="Chicken Suya"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Chicken Suya (Whole)</div>
+            <div class="menu-item-desc">Whole chicken marinated in our signature suya spice blend — rich, smoky, and golden.</div>
+            <div class="menu-item-footer">
+              <div class="menu-item-price">£30</div>
+              <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Chicken%20Suya%20please." target="_blank" class="menu-item-cta">Order Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Grilled-Turkey-450x450.jpg" alt="Grilled Turkey"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Grilled Turkey</div>
+            <div class="menu-item-desc">Juicy turkey pieces grilled with our house seasoning. Tender on the inside, charred on the outside.</div>
+            <div class="menu-item-footer">
+              <div class="menu-item-price">£5</div>
+              <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Grilled%20Turkey%20please." target="_blank" class="menu-item-cta">Order Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Grilled-Chicken-Wings-450x450.jpg" alt="Grilled Chicken Wings"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Grilled Chicken Wings</div>
+            <div class="menu-item-desc">Seasoned chicken wings, grilled to perfection. The perfect starter or crowd-pleaser.</div>
+            <div class="menu-item-footer">
+              <div class="menu-item-price">£8</div>
+              <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Chicken%20Wings%20please." target="_blank" class="menu-item-cta">Order Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Mixed-Grill-450x450.jpg" alt="Mixed Grill"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Mixed Grill Platter</div>
+            <div class="menu-item-desc">Chicken wings, chicken suya, beef suya, fried yam & fried plantain — the ultimate sharing feast.</div>
+            <div class="menu-item-footer">
+              <div class="menu-item-price">£40</div>
+              <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20the%20Mixed%20Grill%20Platter%20please." target="_blank" class="menu-item-cta">Order Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Garnished-Meat-450x450.jpg" alt="Garnished Meat"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Garnished Meat</div>
+            <div class="menu-item-desc">Assorted meat satay in aromatic onions and peppers. Bold flavours, beautifully presented.</div>
+            <div class="menu-item-footer">
+              <div class="menu-item-price">£12</div>
+              <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Garnished%20Meat%20please." target="_blank" class="menu-item-cta">Order Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RICE DISHES -->
+    <div class="menu-category" id="tab-rice">
+      <div class="menu-section-title">Rice Dishes</div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Jollof-rice-1-450x450.jpg" alt="Jollof Rice"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Jollof Rice</div>
+            <div class="menu-item-desc">Smoky party jollof rice cooked with assorted meat. The dish that started debates and ends hunger.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£17</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Jollof%20Rice." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Fried-Rice-450x450.jpg" alt="Fried Rice"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Fried Rice</div>
+            <div class="menu-item-desc">Nigerian fried rice with fried plantain and assorted meat. A full, flavour-packed plate.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£18</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Fried%20Rice." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/White-Rice-450x450.jpg" alt="White Rice"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">White Rice</div>
+            <div class="menu-item-desc">Fluffy white rice with fried plantain and assorted meat. Clean, satisfying, comforting.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£17</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20White%20Rice." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/08/Ofada-Rice-450x450.jpg" alt="Ofada Rice"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Ofada with Ayamase</div>
+            <div class="menu-item-desc">Heritage Nigerian brown rice served with the rich, fiery Ayamase stew — a true delicacy.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£18</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Ofada%20Rice%20with%20Ayamase." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/03/White-rice-ayamase-450x450.jpg" alt="White Rice Ayamase"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">White Rice + Ayamase</div>
+            <div class="menu-item-desc">Classic white rice elevated by the bold, smoky ayamase pepper stew. Dangerously delicious.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£18</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20White%20Rice%20with%20Ayamase." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Rice-and-suya-chicken-450x450.jpg" alt="Rice with Suya Chicken"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Rice with Suya Chicken</div>
+            <div class="menu-item-desc">Your choice of jollof, fried or white rice paired with our signature suya-spiced whole chicken.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£20</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Rice%20with%20Suya%20Chicken." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SWALLOW -->
+    <div class="menu-category" id="tab-swallow">
+      <div class="menu-section-title">Swallow & Soups</div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Pounded-Yam-450x450.jpg" alt="Pounded Yam"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Pounded Yam</div>
+            <div class="menu-item-desc">Silky smooth pounded yam served with your choice of soup. The crown jewel of Nigerian meals.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£18</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Pounded%20Yam." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Amala-450x450.jpg" alt="Amala"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Amala (Yam Powder)</div>
+            <div class="menu-item-desc">Dark, velvety amala paired with your choice of ewedu, gbegiri, or egusi soup. Pure Yoruba comfort.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£13 – £18</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Amala." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Yellow-eba-450x450.jpg" alt="Yellow Eba"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Gari Yellow (Eba)</div>
+            <div class="menu-item-desc">Golden, firm eba made from yellow gari — hearty and satisfying with any rich Nigerian soup.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£18</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Yellow%20Eba." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/White-Eba-450x450.jpg" alt="White Eba"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Gari White (Eba)</div>
+            <div class="menu-item-desc">Classic white eba — light, stretchy, and the perfect companion to a bowl of rich egusi or okro.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£18</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20White%20Eba." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Egusi.png" alt="Egusi Soup"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Egusi Soup</div>
+            <div class="menu-item-desc">Ground melon seeds cooked with leafy greens, smoked fish and assorted meat. A national treasure.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">Included</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20a%20swallow%20with%20Egusi%20Soup." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Okro-soup.png" alt="Okro Soup"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Okro Soup</div>
+            <div class="menu-item-desc">Silky, draw-heavy okro soup, slow-cooked with crayfish, peppers and assorted meat.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">Included</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20a%20swallow%20with%20Okro%20Soup." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- YAM DISHES -->
+    <div class="menu-category" id="tab-yam">
+      <div class="menu-section-title">Yam Dishes</div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Asaro-450x450.jpg" alt="Asaro"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Asaro (Yam Porridge)</div>
+            <div class="menu-item-desc">Creamy, spiced yam porridge cooked low and slow with peppers, crayfish and palm oil. A warm hug in a bowl.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£17</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Asaro." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Yam-and-stew-450x450.jpg" alt="Boiled Yam"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Boiled Yam & Sauce</div>
+            <div class="menu-item-desc">Tender boiled yam in aromatic pepper sauce, with your choice of meat or fish on the side.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£12</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Boiled%20Yam%20and%20Sauce." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Dundun-450x450.jpg" alt="Dundun"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Dundun Alata</div>
+            <div class="menu-item-desc">Crispy fried yam pieces served with our house hot chilli sauce. Street food at its finest.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£10</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Dundun%20Alata." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAIJA DELICACIES -->
+    <div class="menu-category" id="tab-naija">
+      <div class="menu-section-title">Naija Delicacies</div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Ewa-agoyin-450x450.jpg" alt="Ewa Agoyin"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Ewa Agoyin</div>
+            <div class="menu-item-desc">Soft mashed beans served with the legendary Agoyin pepper sauce — bold, dark, and deeply satisfying.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£15 – £18</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Ewa%20Agoyin." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Moin-Moin-450x450.jpg" alt="Moin Moin"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Moin Moin</div>
+            <div class="menu-item-desc">Steamed bean pudding packed with peppers, fish and seasoning. Soft, savoury, and addictive.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£2.50</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Moin%20Moin." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Dodo-with-sauce-450x450.jpg" alt="Dodo"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Dodo with Chilli Sauce</div>
+            <div class="menu-item-desc">Sweet, golden fried plantain paired with our fiery house chilli sauce. Simple and irresistible.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£10</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Dodo%20with%20Chilli%20Sauce." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/fried-plantain-and-egg-sauce-450x450.jpg" alt="Plantain and Egg"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Plantain, Omelette & Chilli</div>
+            <div class="menu-item-desc">A match made in Lagos: fried plantain, fluffy omelette, and chilli sauce. The perfect plate.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£18</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Plantain%20Omelette%20and%20Chilli." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Pepper-soup.png" alt="Pepper Soup"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Pepper Soup</div>
+            <div class="menu-item-desc">Intensely aromatic broth with native spices and your choice of meat or fish. Healing in a bowl.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">Ask us</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Pepper%20Soup." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNACKS -->
+    <div class="menu-category" id="tab-snacks">
+      <div class="menu-section-title">Snacks & Small Chops</div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Puff-Puff-450x450.jpg" alt="Puff Puff"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Puff Puff</div>
+            <div class="menu-item-desc">Hot, golden fried dough balls — pillowy inside, lightly crisp outside. The ultimate Nigerian snack.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£10</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Puff%20Puff." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Meatpie-450x450.jpg" alt="Meat Pie"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Meat Pie</div>
+            <div class="menu-item-desc">Buttery pastry filled with spiced meat and vegetables. Freshly baked, generously filled.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£2.50</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Meat%20Pie." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/03/Small-chops-platterJ-450x450.jpg" alt="Small Chops Platter"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Small Chops Platter</div>
+            <div class="menu-item-desc">Beef suya, spring rolls, puff puff, asun, chicken suya, mini meat pies, sausage rolls and more.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£100</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20the%20Small%20Chops%20Platter." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Plantain-chips-450x450.jpg" alt="Plantain Chips"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Plantain Chips</div>
+            <div class="menu-item-desc">Thinly sliced plantain chips, fried golden and seasoned with just the right touch of salt.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£1</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Plantain%20Chips." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Chin-chin-450x450.jpg" alt="Chin Chin"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Chin Chin</div>
+            <div class="menu-item-desc">Crunchy fried dough snacks in sweet and savoury varieties. A timeless Nigerian favourite.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£2</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Chin%20Chin." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Sausage-Roll-2-450x450.jpg" alt="Sausage Roll"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Sausage Roll</div>
+            <div class="menu-item-desc">Flaky pastry wrapped around a perfectly seasoned meat filling. Freshly baked every day.</div>
+            <div class="menu-item-footer"><div class="menu-item-price">£2.50</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Sausage%20Rolls." target="_blank" class="menu-item-cta">Order Now</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WA STRIP -->
+  <div class="wa-strip">
+    <div class="wa-strip-text">
+      <h2>Can't Decide?<br>Just Ask Us.</h2>
+      <p>Message us on WhatsApp and we'll help you build the perfect meal.</p>
+    </div>
+    <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I%20need%20help%20choosing%20from%20the%20menu." target="_blank" class="wa-btn">
+      <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Send Us a Message
+    </a>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div><div class="footer-brand-name">BUKKA</div><div class="footer-brand-tagline">"Where every dish is a love letter to the motherland."</div></div>
+      <div><div class="footer-col-title">Navigate</div><ul class="footer-links"><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('menu')">Menu</a></li><li><a onclick="showPage('bakery')">Bakery</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Hours</div><div style="font-size:13px;color:var(--text-muted);line-height:1.9;">Mon–Sat: 18:30–22:00<br>Sun: 10:00–19:00</div></div>
+      <div><div class="footer-col-title">Phone</div><div class="footer-contact-item"><a href="tel:+447501087091">+44 7501 087 091</a></div><div class="footer-contact-item"><a href="tel:+447366343643">+44 7366 343 643</a></div></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copyright">© 2024 BUKKA — All Rights Reserved</div></div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════
+     BAKERY PAGE
+════════════════════════════════════ -->
+<div id="page-bakery" class="page">
+  <section class="bakery-hero">
+    <div class="bakery-hero-inner">
+      <div class="section-eyebrow" style="justify-content:center;">Fresh From The Oven</div>
+      <h1 class="section-title" style="text-align:center;font-size:clamp(48px,5vw,72px);">
+        Our <em>Bakery</em>
+      </h1>
+      <p style="text-align:center;font-size:15px;color:var(--text-muted);max-width:480px;margin:16px auto 0;">
+        Made right. Baked delicious. Specially for you — every single day.
+      </p>
+    </div>
+  </section>
+
+  <!-- BAKERY GALLERY -->
+  <div class="bakery-gallery">
+    <div class="bakery-gallery-item">
+      <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Bakery-1.jpg" alt="Bakery">
+      <div class="bakery-gallery-caption">Fresh Breads</div>
+    </div>
+    <div class="bakery-gallery-item">
+      <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Bakery-2.jpg" alt="Bakery">
+      <div class="bakery-gallery-caption">Pastries</div>
+    </div>
+    <div class="bakery-gallery-item">
+      <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Bakery-3.jpg" alt="Bakery">
+      <div class="bakery-gallery-caption">Sweet Treats</div>
+    </div>
+    <div class="bakery-gallery-item">
+      <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Bakery-4.jpg" alt="Bakery">
+      <div class="bakery-gallery-caption">Snacks</div>
+    </div>
+    <div class="bakery-gallery-item">
+      <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Bakery-5.jpg" alt="Bakery">
+      <div class="bakery-gallery-caption">Baked Goods</div>
+    </div>
+    <div class="bakery-gallery-item">
+      <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Bakery-6.jpg" alt="Bakery">
+      <div class="bakery-gallery-caption">Cakes</div>
+    </div>
+    <div class="bakery-gallery-item">
+      <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Bakery-7.jpg" alt="Bakery">
+    </div>
+    <div class="bakery-gallery-item">
+      <img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Bakery-8.jpg" alt="Bakery">
+    </div>
+  </div>
+
+  <!-- BAKERY INTRO STRIP -->
+  <section style="background:var(--black-soft);padding:70px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;">
+    <div>
+      <div class="section-eyebrow">Our Promise</div>
+      <h2 class="section-title">Made Right.<br><em>Baked Delicious.</em></h2>
+      <div class="divider"></div>
+      <p style="font-size:15px;line-height:1.8;color:var(--text-muted);">
+        Our bromate-free bread and baked goods are crafted with premium quality ingredients, produced in a hygienic environment with state-of-the-art facilities. From the warmth of our Agege bread to the crunch of our chin chin — every bite is intentional.
+      </p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;">
+      <div style="overflow:hidden;aspect-ratio:1;"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Bread-450x450.jpg" alt="Bread" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.8);"></div>
+      <div style="overflow:hidden;aspect-ratio:1;"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Cake-450x450.jpg" alt="Cake" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.8);"></div>
+      <div style="overflow:hidden;aspect-ratio:1;"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Meatpie-450x450.jpg" alt="Meat Pie" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.8);"></div>
+      <div style="overflow:hidden;aspect-ratio:1;"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Puff-Puff-450x450.jpg" alt="Puff Puff" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.8);"></div>
+    </div>
+  </section>
+
+  <!-- BAKERY PRODUCTS -->
+  <section style="background:var(--black);padding:80px 0;">
+    <div style="padding:0 60px 50px;">
+      <div class="section-eyebrow">Bakery Menu</div>
+      <h2 class="section-title">Fresh <em>Every Day</em></h2>
+    </div>
+    <div class="menu-grid" style="padding:0 60px;">
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Load-Bread-450x450.jpg" alt="Loaf Bread"></div>
+        <div class="menu-item-body">
+          <div class="menu-item-name">Agege Loaf Bread</div>
+          <div class="menu-item-desc">Freshly baked Nigerian Agege loaf bread — soft, chewy, and perfectly golden. Baked on Sundays.</div>
+          <div class="menu-item-footer"><div class="menu-item-price">£3</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Agege%20Loaf%20Bread." target="_blank" class="menu-item-cta">Order Now</a></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Bread-450x450.jpg" alt="Tear & Share Bread"></div>
+        <div class="menu-item-body">
+          <div class="menu-item-name">Tear & Share Bread</div>
+          <div class="menu-item-desc">12 fresh Agege rolls baked together — perfect for sharing at the table. Baked on Sundays.</div>
+          <div class="menu-item-footer"><div class="menu-item-price">£5</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Tear%20and%20Share%20Bread." target="_blank" class="menu-item-cta">Order Now</a></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Cake-450x450.jpg" alt="Cake Mini Loaves"></div>
+        <div class="menu-item-body">
+          <div class="menu-item-name">Cake Mini Loaves</div>
+          <div class="menu-item-desc">A beautiful variety of soft, moist cake loaves. Perfect as a gift or a personal treat.</div>
+          <div class="menu-item-footer"><div class="menu-item-price">£12</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Cake%20Mini%20Loaves." target="_blank" class="menu-item-cta">Order Now</a></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Meatpie-450x450.jpg" alt="Meat Pie"></div>
+        <div class="menu-item-body">
+          <div class="menu-item-name">Meat Pie</div>
+          <div class="menu-item-desc">Buttery pastry filled with generously spiced meat and vegetables. Freshly baked, never frozen.</div>
+          <div class="menu-item-footer"><div class="menu-item-price">£2.50</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Meat%20Pie." target="_blank" class="menu-item-cta">Order Now</a></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Sausage-Roll-2-450x450.jpg" alt="Sausage Roll"></div>
+        <div class="menu-item-body">
+          <div class="menu-item-name">Sausage Roll</div>
+          <div class="menu-item-desc">Flaky, golden pastry wrapped around a well-seasoned meat filling. A classic done right.</div>
+          <div class="menu-item-footer"><div class="menu-item-price">£2.50</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Sausage%20Rolls." target="_blank" class="menu-item-cta">Order Now</a></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Sausage-Roll-1-450x450.jpg" alt="Fish Roll"></div>
+        <div class="menu-item-body">
+          <div class="menu-item-name">Fish Roll</div>
+          <div class="menu-item-desc">Soft, pillowy dough filled with lightly spiced fish. A beloved Nigerian childhood snack.</div>
+          <div class="menu-item-footer"><div class="menu-item-price">£1.50</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Fish%20Rolls." target="_blank" class="menu-item-cta">Order Now</a></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Scotch-Egg-1-450x450.jpg" alt="Scotch Egg"></div>
+        <div class="menu-item-body">
+          <div class="menu-item-name">Spicy Chicken Scotch Egg</div>
+          <div class="menu-item-desc">A soft-boiled egg wrapped in spiced Nigerian-style chicken — fried to golden perfection.</div>
+          <div class="menu-item-footer"><div class="menu-item-price">£1.80</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Scotch%20Eggs." target="_blank" class="menu-item-cta">Order Now</a></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Puff-Puff-450x450.jpg" alt="Puff Puff"></div>
+        <div class="menu-item-body">
+          <div class="menu-item-name">Puff Puff</div>
+          <div class="menu-item-desc">Warm, pillowy fried dough balls — sweet, light, and absolutely impossible to stop at one.</div>
+          <div class="menu-item-footer"><div class="menu-item-price">£10 min.</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Puff%20Puff." target="_blank" class="menu-item-cta">Order Now</a></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Chin-chin-450x450.jpg" alt="Chin Chin"></div>
+        <div class="menu-item-body">
+          <div class="menu-item-name">Chin Chin</div>
+          <div class="menu-item-desc">Crunchy, sweet fried dough snacks — the kind you can't stop reaching into the bag for.</div>
+          <div class="menu-item-footer"><div class="menu-item-price">£2</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Chin%20Chin." target="_blank" class="menu-item-cta">Order Now</a></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/03/Groundnut-bottle-450x450.jpg" alt="Naija Peanuts"></div>
+        <div class="menu-item-body">
+          <div class="menu-item-name">Naija Roasted Peanuts</div>
+          <div class="menu-item-desc">Deep-roasted, generously salted Nigerian peanuts. The perfect snack that takes you straight back.</div>
+          <div class="menu-item-footer"><div class="menu-item-price">£4.99</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Naija%20Roasted%20Peanuts." target="_blank" class="menu-item-cta">Order Now</a></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/02/Plantain-chips-450x450.jpg" alt="Plantain Chips"></div>
+        <div class="menu-item-body">
+          <div class="menu-item-name">Plantain Chips</div>
+          <div class="menu-item-desc">Thinly sliced, perfectly crisp plantain chips seasoned with just a touch of sea salt.</div>
+          <div class="menu-item-footer"><div class="menu-item-price">£1</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20Plantain%20Chips." target="_blank" class="menu-item-cta">Order Now</a></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://diahcuisineonline.co.uk/wp-content/uploads/2021/03/Small-chops-platterJ-450x450.jpg" alt="Small Chops Platter"></div>
+        <div class="menu-item-body">
+          <div class="menu-item-name">Small Chops Platter</div>
+          <div class="menu-item-desc">The ultimate party platter — suya, spring rolls, puff puff, asun, mini pies, sausage rolls and more.</div>
+          <div class="menu-item-footer"><div class="menu-item-price">£100</div><a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20order%20the%20Small%20Chops%20Platter." target="_blank" class="menu-item-cta">Order Now</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wa-strip">
+    <div class="wa-strip-text">
+      <h2>Want Fresh Bread<br>This Sunday?</h2>
+      <p>Our Agege bread is baked fresh on Sundays only — pre-order via WhatsApp.</p>
+    </div>
+    <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20pre-order%20fresh%20Agege%20bread%20for%20Sunday." target="_blank" class="wa-btn">
+      <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Pre-Order Bread
+    </a>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div><div class="footer-brand-name">BUKKA</div><div class="footer-brand-tagline">"Where every dish is a love letter to the motherland."</div></div>
+      <div><div class="footer-col-title">Navigate</div><ul class="footer-links"><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('menu')">Menu</a></li><li><a onclick="showPage('bakery')">Bakery</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Hours</div><div style="font-size:13px;color:var(--text-muted);line-height:1.9;">Mon–Sat: 18:30–22:00<br>Sun: 10:00–19:00</div></div>
+      <div><div class="footer-col-title">Phone</div><div class="footer-contact-item"><a href="tel:+447501087091">+44 7501 087 091</a></div></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copyright">© 2024 BUKKA — All Rights Reserved</div></div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════
+     CONTACT PAGE
+════════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <section class="contact-hero">
+    <div>
+      <div class="section-eyebrow">Get In Touch</div>
+      <h1 class="section-title" style="font-size:clamp(48px,5vw,70px);">
+        Find Us,<br><em>Feed Yourself.</em>
+      </h1>
+      <p style="font-size:15px;color:var(--text-muted);margin-top:16px;max-width:500px;">
+        Whether you want to place an order, enquire about catering, or just say hello — we're here. The quickest way to reach us is always WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <div class="contact-body">
+    <div class="contact-info">
+      <div class="contact-block">
+        <div class="contact-block-label">Head Office & Kitchen</div>
+        <div class="contact-block-value">
+          Lakeshore Kitchen<br>
+          Building 3 Caldecotte Business Park<br>
+          Caldecotte, Milton Keynes<br>
+          MK7 8LF
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-block-label">Phone</div>
+        <div class="contact-block-value">
+          <a href="tel:+447501087091">+44 7501 087 091</a><br>
+          <a href="tel:+447366343643">+44 7366 343 643</a>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-block-label">Suya Truck Location</div>
+        <div class="contact-block-value">
+          Lakeshore Kitchen<br>
+          Building 3 Caldecotte Business Park<br>
+          Caldecotte, Milton Keynes, MK7 8LF
+        </div>
+      </div>
+      <div class="hours-grid">
+        <div class="hours-block">
+          <div class="hours-title">Kitchen Hours</div>
+          <div class="hours-time">Monday – Saturday<br>18:30 – 22:00<br><br>Sunday<br>10:00 – 19:00</div>
+        </div>
+        <div class="hours-block">
+          <div class="hours-title">Suya Truck Hours</div>
+          <div class="hours-time">Tuesday – Saturday<br>12:00 – 18:00<br><br>Sunday & Monday<br>Closed</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-map">
+      <div>
+        <div class="section-eyebrow">Order on WhatsApp</div>
+        <p style="font-size:15px;color:var(--text-muted);line-height:1.8;margin-bottom:24px;">The fastest way to order is straight on WhatsApp. We respond quickly, help you customise, and get your food moving — all in one message.</p>
+        <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I'd%20like%20to%20place%20an%20order%20or%20ask%20a%20question." target="_blank" class="btn-primary" style="display:inline-flex;margin-bottom:40px;">
+          <span>Message Us Now</span>
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="map-embed">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2464.3756283024447!2d-0.7099!3d52.0000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4877ad3af2e3b4f1%3A0x1234567890abcdef!2sCaldecotte%20Business%20Park%2C%20Milton%20Keynes%20MK7%208LF!5e0!3m2!1sen!2suk!4v1620000000000!5m2!1sen!2suk"
+          allowfullscreen="" loading="lazy">
+        </iframe>
+        <div class="map-overlay"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wa-strip">
+    <div class="wa-strip-text">
+      <h2>Ready to Order?<br>We're Waiting.</h2>
+      <p>Tap below and let's get your food sorted. We're just a message away.</p>
+    </div>
+    <a href="https://wa.me/447501087091?text=Hello%20BUKKA!%20I%20saw%20your%20website%20and%20I'd%20like%20to%20place%20an%20order%20please." target="_blank" class="wa-btn">
+      <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Place Your Order
+    </a>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div><div class="footer-brand-name">BUKKA</div><div class="footer-brand-tagline">"Where every dish is a love letter to the motherland."</div></div>
+      <div><div class="footer-col-title">Navigate</div><ul class="footer-links"><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('menu')">Menu</a></li><li><a onclick="showPage('bakery')">Bakery</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Hours</div><div style="font-size:13px;color:var(--text-muted);line-height:1.9;">Mon–Sat: 18:30–22:00<br>Sun: 10:00–19:00<br>Truck Tue–Sat: 12:00–18:00</div></div>
+      <div><div class="footer-col-title">Contact</div><div class="footer-contact-item">Lakeshore Kitchen<br>Caldecotte Business Park<br>Milton Keynes, MK7 8LF</div><div class="footer-contact-item"><a href="tel:+447501087091">+44 7501 087 091</a></div><div class="footer-contact-item"><a href="tel:+447366343643">+44 7366 343 643</a></div></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copyright">© 2024 BUKKA — All Rights Reserved</div><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div></div>
+  </footer>
+</div>
+
+<script>
+  // ─── PAGE SWITCHING ───
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // re-trigger reveals
+    setTimeout(initReveal, 200);
+  }
+
+  // ─── NAV SCROLL ───
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ─── MOBILE NAV ───
+  function toggleMobileNav() {
+    const mn = document.getElementById('mobileNav');
+    mn.style.display = mn.style.display === 'none' ? 'flex' : 'none';
+    mn.style.flexDirection = 'column';
+  }
+
+  // ─── MENU TABS ───
+  function switchTab(tab) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+  }
+
+  // ─── SCROLL REVEAL ───
+  function initReveal() {
+    const els = document.querySelectorAll('.page.active .reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.1 });
+    els.forEach(el => obs.observe(el));
+  }
+  initReveal();
+
+  // ─── HERO IMAGE ANIMATION RESET ───
+  document.querySelectorAll('.hero-img img').forEach((img, i) => {
+    img.style.animationDelay = (i * 0.3) + 's';
+  });
+</script>
+</body>
+</html>
